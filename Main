@@ -1,0 +1,87 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Location Hub",
+   LoadingTitle = "Teleport System",
+   LoadingSubtitle = "by Gemini",
+   ConfigurationSaving = {
+      Enabled = false
+   }
+})
+
+-- Tab 1: Main Locations
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+local tpEnabledMain = false
+local selectedMain = "Flower"
+local mainLocations = {
+    ["Flower"] = Vector3.new(1551, 604, 1674),
+    ["Arie"] = Vector3.new(1526, 1058, 1671)
+}
+
+MainTab:CreateDropdown({
+   Name = "Select Location",
+   Options = {"Flower", "Arie"},
+   CurrentOption = {"Flower"},
+   Callback = function(Option)
+      selectedMain = Option[1]
+   end,
+})
+
+MainTab:CreateToggle({
+   Name = "Loop TP (Flower/Arie)",
+   CurrentValue = false,
+   Callback = function(Value)
+      tpEnabledMain = Value
+      task.spawn(function()
+         while tpEnabledMain do
+            local p = game.Players.LocalPlayer
+            if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+               p.Character.HumanoidRootPart.CFrame = CFrame.new(mainLocations[selectedMain])
+            end
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+-- Tab 2: US Boss Locations
+local BossTab = Window:CreateTab("US Boss", 4483362458)
+
+local tpEnabledPapy = false
+local papyPos = Vector3.new(1943, 268, -831)
+
+BossTab:CreateToggle({
+   Name = "Loop TP US Papy",
+   CurrentValue = false,
+   Callback = function(Value)
+      tpEnabledPapy = Value
+      task.spawn(function()
+         while tpEnabledPapy do
+            local p = game.Players.LocalPlayer
+            if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+               p.Character.HumanoidRootPart.CFrame = CFrame.new(papyPos)
+            end
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+-- Settings Tab for Destroy
+local SettingsTab = Window:CreateTab("Settings", 4483362458)
+
+SettingsTab:CreateButton({
+   Name = "Destroy UI",
+   Callback = function()
+      tpEnabledMain = false
+      tpEnabledPapy = false
+      Rayfield:Destroy()
+   end,
+})
+
+Rayfield:Notify({
+   Title = "Hub Loaded",
+   Content = "US Papy added to US Boss tab.",
+   Duration = 3,
+})
